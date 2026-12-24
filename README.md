@@ -220,5 +220,5 @@ Toggle between English and Arabic using the **عربي / EN** button in the nav.
 
 ## 📄 License
 
-MIT. Current signing configuration supports Stellar Testnet. See the
+MIT, see [LICENSE](LICENSE). Current signing configuration supports Stellar Testnet. See the
 [submission evidence and release gates](docs/WAVE_READINESS.md) before deployment.
