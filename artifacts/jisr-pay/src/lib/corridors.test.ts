@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { CORRIDORS, formatSpeed } from './corridors.ts';
+import { CORRIDORS, JISR_ROUTER_FEE_PERCENT, formatSpeed } from './corridors.ts';
+import { resolveNetworkConfig } from '@workspace/jisr-sdk';
 import { calculateTotal, getBestCorridor } from './fees.ts';
 
 test('corridor catalogue stays inside its advertised envelope', () => {
@@ -34,12 +35,20 @@ test('Jisr dominates every competitor on both fee dimensions', () => {
 test('illustrative savings copy matches the actual fee math', () => {
   const jisr = CORRIDORS.find((c) => c.isJisr)!;
   const bankWire = CORRIDORS.find((c) => c.nameKey === 'bankWire')!;
-  assert.equal(jisr.feePercent, 0.4);
+  assert.equal(jisr.feePercent, JISR_ROUTER_FEE_PERCENT);
   assert.equal(bankWire.feePercent, 6.5);
   assert.equal(bankWire.feeFixed, 15);
-  // 6.5% + $15 vs 0.4% flat on $500: 47.5 vs 2 — the advertised saving.
+  // 6.5% + $15 vs the router fee (1.25% by default) on $500: 47.5 vs 6.25.
   assert.equal(calculateTotal(bankWire, 500), 47.5);
-  assert.equal(calculateTotal(jisr, 500), 2);
+  assert.equal(calculateTotal(jisr, 500), 6.25);
+});
+
+test('the Jisr corridor fee is the router fee, 125 bps by default, not 0.4%', () => {
+  const config = resolveNetworkConfig({});
+  assert.equal(config.routerFeeBps, 125);
+  const jisr = CORRIDORS.find((c) => c.isJisr)!;
+  assert.equal(jisr.feePercent, config.routerFeeBps / 100);
+  assert.equal(jisr.feePercent, 1.25);
 });
 
 test('speeds render human-readable and Jisr stays the fastest route', () => {
