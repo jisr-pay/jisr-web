@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { Search, Route, CheckCircle2, ShieldCheck } from 'lucide-react';
 import { useI18nContext } from '@/contexts/I18nContext';
+import { JISR_ROUTER_FEE_PERCENT } from '@/lib/corridors';
 
 export function HowItWorks() {
   const { t } = useI18nContext();
@@ -33,7 +34,7 @@ export function HowItWorks() {
   ];
 
   const stats = [
-    { value: '0.4%', label: t('statFeeLabel') },
+    { value: `${JISR_ROUTER_FEE_PERCENT}%`, label: t('statFeeLabel') },
     { value: `~5 ${t('seconds')}`, label: t('statSpeedLabel') },
     { value: t('statVerifyValue'), label: t('statVerifyLabel') },
   ];

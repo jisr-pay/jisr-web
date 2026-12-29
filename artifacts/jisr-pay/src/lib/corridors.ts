@@ -1,5 +1,14 @@
 import type { Corridor } from './fees.ts';
+import { networkConfig } from './network-config.ts';
 export { calculateTotal, getBestCorridor, type Corridor } from './fees.ts';
+
+// The Jisr row uses the fee the router charges (basis points / 100), not a hard-coded number.
+function routerFeePercent(): number {
+  const bps = networkConfig().routerFeeBps;
+  if (bps === undefined) throw new Error('The router fee is not configured.');
+  return bps / 100;
+}
+export const JISR_ROUTER_FEE_PERCENT = routerFeePercent();
 
 export const CORRIDORS: Corridor[] = [
   {
@@ -32,7 +41,7 @@ export const CORRIDORS: Corridor[] = [
   {
     id: 'jisr-stellar',
     nameKey: 'jisrStellar',
-    feePercent: 0.4,
+    feePercent: JISR_ROUTER_FEE_PERCENT,
     feeFixed: 0,
     speedMinutes: 0.083,  // ~5 seconds
     method: 'Soroban contract',
