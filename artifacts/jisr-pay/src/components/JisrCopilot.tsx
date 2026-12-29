@@ -28,8 +28,8 @@ export function JisrCopilot() {
       id: 'welcome',
       sender: 'ai',
       text: lang === 'en'
-        ? "Marhaba! I am Jisr Copilot, your AI Remittance Assistant. Ask me about Gulf ↔ Africa rates, Stellar settlement, or how our 3 AI agents save you up to 90% on fees."
-        : "مرحباً بك! أنا مساعد جسر باي للذكاء الاصطناعي. اسألني عن أسعار التحويل بين الخليج وإفريقيا، أو تسوية ستيلار، أو كيف توفر لك وكلاؤنا 90% من الرسوم.",
+        ? "Marhaba! I am Jisr Copilot, your AI Remittance Assistant. Ask me about Gulf ↔ Africa rates, Stellar settlement, or how the router fee compares in an illustrative example."
+        : "مرحباً بك! أنا مساعد جسر باي للذكاء الاصطناعي. اسألني عن أسعار التحويل بين الخليج وإفريقيا، أو تسوية ستيلار، أو كيف تقارن رسوم الموجّه في مثال توضيحي.",
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
     },
   ]);
@@ -71,8 +71,8 @@ export function JisrCopilot() {
     }
 
     return lang === 'en'
-      ? "Jisr-Pay combines AI routing with Stellar blockchain settlement for zero-markup Gulf ↔ Africa remittances. Connect your wallet to launch a 5-second transfer!"
-      : "تجمع جسر باي بين توجيه الذكاء الاصطناعي وتسوية بلوكتشين ستيلار لتحويلات خالية من العمولات الخفية. اربط محفظتك للبدء!";
+      ? "Jisr-Pay combines AI routing with Stellar blockchain settlement for Gulf ↔ Africa remittances. Connect your wallet to launch a 5-second transfer!"
+      : "تجمع جسر باي بين توجيه الذكاء الاصطناعي وتسوية بلوكتشين ستيلار لتحويلات الخليج وإفريقيا. اربط محفظتك للبدء!";
   };
 
   const handleSend = (textToSend?: string) => {

@@ -216,7 +216,7 @@ deployed there, no free funding, real money at risk for no benefit to a testnet 
 | Bank Wire | 6.5% + $15 | ~2 days | SWIFT |
 | Cash Pickup | 5.0% + $10 | ~30 min | Agent network |
 | Mobile Money | 3.5% + $2 | ~15 min | M-Pesa API |
-| **Jisr (Stellar)** | **0.4% flat** | **~5 sec** | Soroban contract |
+| **Jisr (Stellar)** | **1.25% (router default, 125 bps)** | **~5 sec** | Soroban contract |
 
 `calculateTotal()`, `formatSpeed()`, `getBestCorridor()` are pure functions here — the easiest
 part of the codebase to unit test (see `docs/EDGE_CASES.md` §"amount" for validation rules
